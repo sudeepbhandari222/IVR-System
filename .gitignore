@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables
+.env*.local
+
+# Local runtime demo store, recorded voice notes & dynamic TTS cache
+.ivr-store.json
+.ivr-store.json.tmp
+.ivr-audio/
+.ivr-tts-cache/
+
+# OS noise
+.DS_Store
+Thumbs.db

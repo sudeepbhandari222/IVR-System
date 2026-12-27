@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * app/globals.css
+ * Global design tokens and base rules for Nagar Sathi 55555 IVR Studio.
+ * Supports light mode (default) and `[data-theme="dark"]` dark mode.
+ */
+:root {
+  --bg-page: #f3f6f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaf0ec;
+  --text-main: #0f1f18;
+  --text-muted: #4b6056;
+  --border-color: #d4dfd8;
+  --accent-emerald: #0f6b4e;
+  --accent-crimson: #c81e37;
+}
+
+[data-theme='dark'] {
+  --bg-page: #0a1410;
+  --bg-surface: #111f1a;
+  --bg-subtle: #182b24;
+  --text-main: #ebf3ee;
+  --text-muted: #98b0a4;
+  --border-color: #243c32;
+  --accent-emerald: #22b57f;
+  --accent-crimson: #ef445b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.subtle-card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.devanagari {
+  font-family: 'Noto Sans Devanagari', 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Smooth animated equalizer bars shown while voice plays or records */
+@keyframes ivrWavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ivr-wave-bar {
+  transform-origin: bottom center;
+  animation: ivrWavePulse 0.85s ease-in-out infinite;
+}
+
+.ivr-wave-bar:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.ivr-wave-bar:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.ivr-wave-bar:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.ivr-wave-bar:nth-child(5) {
+  animation-delay: 0.34s;
+}
+
+/* Subtle pulse ring for active pipeline step and recording button */
+@keyframes bridgeSignal {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 107, 78, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(15, 107, 78, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 107, 78, 0);
+  }
+}
+
+.bridge-active-ring {
+  animation: bridgeSignal 1.4s ease-out infinite;
+}
+
+/* Glowing signal packet traveling down the vertical connector between Bridge boxes */
+@keyframes bridgePacketDrop {
+  0% {
+    top: -4px;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  100% {
+    top: calc(100% - 6px);
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+  }
+}
+
+.bridge-packet {
+  animation: bridgePacketDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth arrival pop when the signal enters a Bridge box */
+@keyframes bridgeCardArrive {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 rgba(15, 107, 78, 0.35);
+  }
+  45% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 8px rgba(15, 107, 78, 0.12);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(15, 107, 78, 0);
+  }
+}
+
+.bridge-card-arrive {
+  animation: bridgeCardArrive 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vertical rail fill animation from source box to next box */
+@keyframes bridgeTrackFill {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.bridge-track-fill {
+  transform-origin: top center;
+  animation: bridgeTrackFill 0.28s ease-out forwards;
+}

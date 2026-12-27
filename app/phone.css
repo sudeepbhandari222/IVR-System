@@ -1,0 +1,322 @@
+/**
+ * app/phone.css
+ * Tactile Nokia-style feature phone chassis and sage-green backlit LCD
+ * for the centerpiece 55555 IVR simulator.
+ */
+
+.feature-phone {
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: linear-gradient(170deg, #2d3e34 0%, #1b2620 58%, #121a16 100%);
+  border: 2px solid #40584a;
+  border-radius: 38px 38px 50px 50px;
+  padding: 18px 16px 20px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.48),
+    0 24px 48px rgba(10, 26, 18, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.22);
+  color: #e9f2ec;
+  user-select: none;
+}
+
+.fp-earpiece {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px auto 9px;
+}
+
+.fp-earpiece span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #0b110d;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.fp-brand-stamp {
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: rgba(233, 242, 236, 0.72);
+  margin-bottom: 10px;
+}
+
+.fp-bezel {
+  background: #0c130f;
+  border-radius: 14px 14px 18px 18px;
+  padding: 9px;
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: 14px;
+}
+
+.fp-lcd {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(16, 36, 18, 0.035) 0px,
+      rgba(16, 36, 18, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(160deg, #d7e7c7 0%, #bfd5a9 100%);
+  border: 2px solid #86a070;
+  border-radius: 7px;
+  padding: 8px 10px 7px;
+  height: 184px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #102412;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: inset 0 2px 6px rgba(16, 36, 18, 0.2);
+  overflow: hidden;
+}
+
+.fp-lcd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(16, 36, 18, 0.26);
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.fp-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.fp-signal i {
+  display: block;
+  width: 2.5px;
+  background: #102412;
+}
+.fp-signal i:nth-child(1) {
+  height: 3px;
+}
+.fp-signal i:nth-child(2) {
+  height: 5px;
+}
+.fp-signal i:nth-child(3) {
+  height: 7.5px;
+}
+.fp-signal i:nth-child(4) {
+  height: 10px;
+}
+
+.fp-batt {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #102412;
+  border-radius: 2px;
+  width: 18px;
+  height: 9px;
+  padding: 1px;
+  position: relative;
+}
+
+.fp-batt::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  width: 2px;
+  height: 4px;
+  background: #102412;
+  border-radius: 0 1px 1px 0;
+}
+
+.fp-batt b {
+  display: block;
+  width: 82%;
+  height: 100%;
+  background: #102412;
+}
+
+.fp-lcd-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+
+.fp-lcd-dial {
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.fp-lcd-prompt-ne {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  font-weight: 700;
+  text-align: center;
+  max-height: 82px;
+  overflow-y: auto;
+}
+
+.fp-lcd-sub {
+  font-size: 0.62rem;
+  line-height: 1.28;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.fp-lcd-softkeys {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(16, 36, 18, 0.25);
+  padding-top: 3px;
+  font-size: 0.63rem;
+  font-weight: 800;
+}
+
+.fp-control-deck {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.fp-deck-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fp-soft-btn {
+  background: linear-gradient(180deg, #3a4f43 0%, #24332a 100%);
+  border: 1px solid #4e6a5a;
+  border-radius: 10px;
+  color: #e7f0ea;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  box-shadow: 0 2px 0 #101713;
+  transition: transform 0.06s ease;
+}
+
+.fp-soft-btn:active {
+  transform: translateY(1px);
+}
+
+.fp-call-btn {
+  background: linear-gradient(180deg, #1ea367 0%, #0f6b4e 100%);
+  border: 1px solid #35c685;
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  box-shadow: 0 3px 0 #09402e;
+}
+
+.fp-end-btn {
+  background: linear-gradient(180deg, #dc354d 0%, #a5182d 100%);
+  border: 1px solid #f06074;
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  box-shadow: 0 3px 0 #5b0c18;
+}
+
+.fp-dpad {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #3c5145 0%, #233029 100%);
+  border: 2px solid #577363;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.14),
+    0 3px 0 #101713;
+}
+
+.fp-dpad-ok {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1b2620 0%, #111814 100%);
+  border: 1px solid #5d7c6b;
+  color: #dcebe1;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.fp-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.fp-key {
+  background: linear-gradient(180deg, #374a3f 0%, #222f28 100%);
+  border: 1px solid #4d6758;
+  border-radius: 14px;
+  color: #f0f6f2;
+  padding: 9px 4px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 0 #0f1612;
+  transition:
+    transform 0.06s ease,
+    filter 0.08s ease;
+}
+
+.fp-key:hover {
+  filter: brightness(1.08);
+}
+
+.fp-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0f1612;
+}
+
+.fp-key strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.fp-key small {
+  margin-top: 2px;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: rgba(233, 242, 236, 0.64);
+  font-weight: 700;
+}
