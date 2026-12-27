@@ -15,6 +15,14 @@ import BridgeVisualizer from './BridgeVisualizer';
 import KeypadPhone from './KeypadPhone';
 import WebMirrorPanel from './WebMirrorPanel';
 import { createSeedState } from '../lib/ivrData';
+import {
+  CLIENT_STORE_KEY,
+  applyClientAction,
+  loadClientState,
+  refreshClientStateFromStorage,
+} from '../lib/clientStore';
+
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === '1';
 
 export default function IvrStudio() {
   const [state, setState] = useState(() => createSeedState());
@@ -113,17 +121,43 @@ export default function IvrStudio() {
   }, [handleIncomingState]);
 
   useEffect(() => {
+    if (IS_STATIC) {
+      handleIncomingState(loadClientState(), false);
+      const onStorage = (event) => {
+        if (event.key === CLIENT_STORE_KEY) {
+          handleIncomingState(refreshClientStateFromStorage(), true);
+        }
+      };
+      window.addEventListener('storage', onStorage);
+      return () => window.removeEventListener('storage', onStorage);
+    }
     fetchLatestState(false);
     const interval = setInterval(() => fetchLatestState(true), 2500);
     return () => clearInterval(interval);
-  }, [fetchLatestState]);
+  }, [fetchLatestState, handleIncomingState]);
 
   /**
    * sendAction(action, fields)
-   * Sends a validated state transition/write to POST /api/state.
+   * Sends a validated state transition/write to POST /api/state (or localStorage
+   * via `lib/clientStore.js` when running as a static GitHub Pages export).
    */
   const sendAction = useCallback(
     async (action, fields = {}) => {
+      if (IS_STATIC) {
+        const data = applyClientAction({ action, ...fields });
+        if (!data.ok) {
+          return { ok: false, error: data.error || 'Action failed.' };
+        }
+        handleIncomingState(data.state, action !== 'reset');
+        return {
+          ok: true,
+          selected: data.selected,
+          merged: Boolean(data.merged),
+          reportCount: data.reportCount ?? null,
+          priority: data.priority ?? null,
+          smsDelivered: data.smsDelivered,
+        };
+      }
       try {
         const response = await fetch('/api/state', {
           method: 'POST',

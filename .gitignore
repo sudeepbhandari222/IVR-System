@@ -13,6 +13,7 @@ out/
 .ivr-store.json.tmp
 .ivr-audio/
 .ivr-tts-cache/
+.api-backup-static/
 
 # OS noise
 .DS_Store

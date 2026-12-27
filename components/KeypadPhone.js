@@ -34,10 +34,14 @@ import {
   MAX_VOICE_RECORDING_SEC,
   SERVICE_CATALOG,
   STATUS_VOICE_NE,
+  WARD_LANDMARK_MP3,
   getLandmarksForWard,
 } from '../lib/ivrData';
 import { createDtmfEngine } from '../lib/dtmfEngine';
 import voiceClips from '../lib/voiceClips.json';
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === '1';
 
 const DIGIT_WORDS_NE = [
   'शून्य',
@@ -317,7 +321,7 @@ export default function KeypadPhone({
         if (!player) return;
 
         if (item.type === 'mp3' && item.file) {
-          player.src = `/ivr/${item.file}`;
+          player.src = `${BASE_PATH}/ivr/${item.file}`;
           player.onended = playNext;
           player.onerror = playNext;
           setIsSpeaking(true);
@@ -326,6 +330,10 @@ export default function KeypadPhone({
         }
 
         if (item.type === 'dynamic' && item.text) {
+          if (IS_STATIC) {
+            playNext();
+            return;
+          }
           try {
             const response = await fetch('/api/tts', {
               method: 'POST',
@@ -575,6 +583,49 @@ export default function KeypadPhone({
         if (wasCutoff) {
           dtmfRef.current?.playHangupTone();
           queueSpeech([{ type: 'mp3', file: 'prompt-70.mp3' }]);
+        }
+
+        if (IS_STATIC) {
+          setRecordingLabel(
+            wasCutoff
+              ? '35s limit reached — saving recording in browser...'
+              : `Saving your ${durationSec}s voice recording...`
+          );
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+            if (!dataUrl || !dataUrl.startsWith('data:audio/')) {
+              setRecordingLabel('Could not save recording in browser. Please try again.');
+              return;
+            }
+            setRecordedAudioUrl(dataUrl);
+            setRecordedDurationSec(durationSec);
+            callContextRef.current.audioUrl = dataUrl;
+            callContextRef.current.audioDurationSec = durationSec;
+            setRecordingLabel(
+              wasCutoff
+                ? '35s max reached — recording saved! Press 1 to submit.'
+                : `Recording ready (${durationSec}s) — press 1 to submit.`
+            );
+            onBridgeEvent({
+              stage: 2,
+              badge: `REC ${durationSec}s`,
+              inputLabel: `Recorded ${durationSec}s problem description`,
+              dtmfMeta: 'MediaRecorder → Data URL',
+              translatorLabel: wasCutoff
+                ? 'Auto-stopped at 35s max limit'
+                : 'Audio attached to complaint draft',
+              engineLabel: 'Voice Recorder',
+              apiLabel: 'Browser localStorage audio (demo)',
+              replyLabel: 'Ready — press 1 to send to Officer',
+              summary: `Citizen recorded ${durationSec}s voice description${wasCutoff ? ' (35s limit)' : ''}.`,
+            });
+          };
+          reader.onerror = () => {
+            setRecordingLabel('Could not read recorded audio.');
+          };
+          reader.readAsDataURL(blob);
+          return;
         }
 
         setRecordingLabel(
@@ -863,10 +914,10 @@ export default function KeypadPhone({
         const placeEn = `Ward ${wardNum} • ${wardLandmarks
           .map((loc) => `${loc.key} ${loc.labelEn}`)
           .join(' · ')}`;
-        const placeAudio =
-          wardNum === 5
-            ? [{ type: 'mp3', file: 'prompt-52.mp3' }]
-            : [{ type: 'dynamic', text: placeNe }];
+        const wardClip = WARD_LANDMARK_MP3[wardNum];
+        const placeAudio = wardClip
+          ? [{ type: 'mp3', file: wardClip }]
+          : [{ type: 'dynamic', text: placeNe }];
 
         onBridgeEvent({
           stage: 2,
@@ -1134,6 +1185,8 @@ export default function KeypadPhone({
         if (state.closed) noticeAudio.push({ type: 'mp3', file: 'prompt-28.mp3' });
         if (isDefaultNotice) {
           noticeAudio.push({ type: 'mp3', file: 'prompt-65.mp3' });
+        } else if (IS_STATIC) {
+          noticeAudio.push({ type: 'mp3', file: 'prompt-45.mp3' });
         } else {
           noticeAudio.push({ type: 'dynamic', text: state.noticeNe || state.notice });
         }
